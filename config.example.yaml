@@ -1,0 +1,50 @@
+# Profil actif si --profile n'est pas fourni.
+profile: gentle
+
+# Paramètres communs de sortie.
+output:
+  format: jpg
+  jpeg_quality: 92
+  keep_original_size: true
+  suffix: "_retouched"
+
+profiles:
+  # Retouche très légère, adaptée à une livraison client où l'on veut garder
+  # un rendu très proche de l'original.
+  gentle:
+    brightness: 1.02
+    contrast: 1.03
+    saturation: 1.02
+    sharpness: 1.04
+    warmth: 0.02
+    gamma: 1.00
+    rotate_deg: 0.0
+    crop_pct: 0.0
+    blur_radius: 0.0
+    autocontrast_cutoff: 0.0
+
+  # Retouche naturelle mais plus visible.
+  balanced:
+    brightness: 1.04
+    contrast: 1.06
+    saturation: 1.04
+    sharpness: 1.08
+    warmth: 0.04
+    gamma: 0.98
+    rotate_deg: 0.3
+    crop_pct: 0.004
+    blur_radius: 0.0
+    autocontrast_cutoff: 0.5
+
+  # Retouche plus marquée, à utiliser seulement si le client valide le style.
+  stronger_client_review:
+    brightness: 1.06
+    contrast: 1.10
+    saturation: 1.07
+    sharpness: 1.12
+    warmth: 0.06
+    gamma: 0.96
+    rotate_deg: -0.5
+    crop_pct: 0.006
+    blur_radius: 0.0
+    autocontrast_cutoff: 1.0
